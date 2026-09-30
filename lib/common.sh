@@ -23,6 +23,10 @@ export RUN_ID
 RUN_DIR="$RESULTS_ROOT/$RUN_ID"; export RUN_DIR
 mkdir -p "$RUN_DIR"
 
+# The ARCTO build needs the zfp submodule (LLNL/zfp at the pinned commit). It is shipped in src/zfp.bundle and
+# cloned once into SCRATCH by 20-prepare-source.sh; the URL rewrite below makes every `git submodule update`
+# of the harness take it from there, so no node needs access to GitHub. Only this process tree sees it.
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$SCRATCH/zfp-src.insteadOf" GIT_CONFIG_VALUE_0="https://github.com/LLNL/zfp.git"
 log() { echo "[$(date +%H:%M:%S) $RUN_ID] $*"; }
 in_sif() { "$RUNTIME_BIN" exec --rocm -B "$HOME" -B "$SCRATCH" -B "$RESULTS_ROOT" -B "$DATA_DIR" "$SIF" bash -c "$1"; }
 cpu_governor_now() { sort /sys/devices/system/cpu/cpufreq/policy*/scaling_governor 2>/dev/null | uniq -c | awk '{printf "%s(x%s) ", $2, $1}'; }

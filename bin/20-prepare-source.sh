@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 SRC="$SCRATCH/arcto-src"; mkdir -p "$SCRATCH"
 if [ ! -d "$SRC/.git" ]; then log "cloning $ARCTO_SOURCE"; git clone -q "$ARCTO_SOURCE" "$SRC" 2>/dev/null || { echo "[source] clone failed: $ARCTO_SOURCE" >&2; exit 1; }; fi
 git -C "$SRC" fetch -q "$ARCTO_SOURCE" '+refs/tags/*:refs/tags/*' 2>/dev/null || true
+[ -d "$SCRATCH/zfp-src/.git" ] || { log "cloning src/zfp.bundle (submodule)"; git clone -q --bare "$ARTIFACT_ROOT/src/zfp.bundle" "$SCRATCH/zfp-src" 2>/dev/null || { echo "[source] zfp bundle clone failed" >&2; exit 1; }; }
 rc=0
 need=$(grep -hv '^#' "$ARTIFACT_ROOT"/protocol/commits-{lineage,hashtable,cascaded}.txt | awk '{print $1}' | sort -u)
 for c in $need; do git -C "$SRC" cat-file -e "$c^{commit}" 2>/dev/null || { echo "[source] pinned commit missing: $c" >&2; rc=1; }; done
