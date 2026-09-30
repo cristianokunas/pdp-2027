@@ -30,7 +30,7 @@ if mine and theirs:
         ok = False; print(f"[compare] BYTE GATE FAILED: {len(diff)} of {len(common)} compressed sizes differ from the reference")
         for k, a, b in diff[:10]: print(f"    {k[0]} {k[1]} {k[2]}: {a} vs {b}")
     else: print(f"[compare] byte gate: {len(common)} compressed sizes identical to the reference")
-else: print("[compare] byte gate: no bytes.csv to compare (K5/K9 not run?)")
+else: ok = False; print("[compare] byte gate: no compressed sizes to compare (K5/K9 did not run)")
 # ---- gains
 def lineage(d):
     out = {}
@@ -60,5 +60,5 @@ for codec in ("lz4", "cascaded"):
     gs = [fl[(codec, ds, "optimized")] / fl[(codec, ds, "baseline")] for (c, ds, v) in fl if c == codec and v == "optimized" and (codec, ds, "baseline") in fl]
     grs = [fr[(codec, ds, "optimized")] / fr[(codec, ds, "baseline")] for (c, ds, v) in fr if c == codec and v == "optimized" and (codec, ds, "baseline") in fr]
     if gs: print(f"[compare] {codec} on the fields: gains {min(gs):.1f} to {max(gs):.1f}x here" + (f", {min(grs):.1f} to {max(grs):.1f}x in the reference" if grs else ""))
-print("[compare] RESULT: " + ("consistent with the paper" if ok else "byte gate failed, see above"))
+print("[compare] RESULT: " + ("consistent with the paper" if ok else "NOT verified, see above"))
 sys.exit(0 if ok else 1)
