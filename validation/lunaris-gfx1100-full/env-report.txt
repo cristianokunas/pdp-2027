@@ -1,0 +1,19 @@
+date=2026-09-30T04:26:12-03:00
+host=lunaris
+run_id=lunaris-gfx1100-full
+kernel=6.1.0-49-amd64
+runtime=/usr/local/bin/singularity singularity-ce version 4.2.0
+sif=/ssd/cakunas/arcto-pdp2027-artifact/images/arcto_toolchain_rocm701.sif exists=yes sha256=a1a355257a003798
+gfx=gfx1100
+gpu_device=yes
+rocm_smi=		Radeon RX 7900 XT
+nproc=48
+mem_gb=251
+cpu_governor=performance(x48) 
+sudo=no
+rocprofv3=yes
+python3=3.11.14 pandas=3.0.3
+Rscript=4.2.2 r_packages=FALSE
+scratch=/tmp/cakunas/arcto-artifact free_gb=
+data_dir=/ssd/cakunas/arcto-pdp2027-artifact/data/inputs
+results=/ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full

@@ -1,0 +1,58 @@
+== LZ4 versions (Fig. 2): median compression throughput of the dense wavefield, GB/s
+   S0         8c9d684       7.37 GB/s  gain over first   1.00x  factor over previous  1.00x  (n=30)
+   S1         61a3e6c      16.42 GB/s  gain over first   2.23x  factor over previous  2.23x  (n=30)
+   S2         998ea9a      35.05 GB/s  gain over first   4.76x  factor over previous  2.13x  (n=30)
+   S3         5658ba5      32.77 GB/s  gain over first   4.45x  factor over previous  0.94x  (n=30)
+   S4         a1c1328      35.57 GB/s  gain over first   4.83x  factor over previous  1.09x  (n=30)
+   final      33b3909      32.51 GB/s  gain over first   4.41x  factor over previous  0.91x  (n=30)
+   optimized  5c60be3      35.82 GB/s  gain over first   4.86x  factor over previous  1.10x  (n=30)
+   total gain: 4.86x  (7.37 -> 35.82 GB/s)
+== Cascaded versions (Fig. 3): median compression throughput of the dense wavefield, GB/s
+   C0         777135f      59.36 GB/s  gain over first   1.00x  factor over previous  1.00x  (n=30)
+   o1         512834e      59.56 GB/s  gain over first   1.00x  factor over previous  1.00x  (n=30)
+   C1         7ef2ea4      59.83 GB/s  gain over first   1.01x  factor over previous  1.00x  (n=30)
+   C2         e48d24c      98.66 GB/s  gain over first   1.66x  factor over previous  1.65x  (n=30)
+   C3         d7a572b      99.76 GB/s  gain over first   1.68x  factor over previous  1.01x  (n=30)
+   o2         f05fa5f      99.25 GB/s  gain over first   1.67x  factor over previous  0.99x  (n=30)
+   o3         8fa0cd5      99.66 GB/s  gain over first   1.68x  factor over previous  1.00x  (n=30)
+   o4         de53021      99.43 GB/s  gain over first   1.67x  factor over previous  1.00x  (n=30)
+   o5         bfbe09a     100.27 GB/s  gain over first   1.69x  factor over previous  1.01x  (n=30)
+   C4         9dd9203     114.46 GB/s  gain over first   1.93x  factor over previous  1.14x  (n=30)
+   o6         c375cab     113.54 GB/s  gain over first   1.91x  factor over previous  0.99x  (n=30)
+   C5         725a536     132.76 GB/s  gain over first   2.24x  factor over previous  1.17x  (n=30)
+   o7         b489c28     132.70 GB/s  gain over first   2.24x  factor over previous  1.00x  (n=30)
+   o8         4e87813     130.41 GB/s  gain over first   2.20x  factor over previous  0.98x  (n=30)
+   o9         8f05c42     130.88 GB/s  gain over first   2.20x  factor over previous  1.00x  (n=30)
+   o10        4498adf     129.66 GB/s  gain over first   2.18x  factor over previous  0.99x  (n=30)
+   o11        9da953c     132.96 GB/s  gain over first   2.24x  factor over previous  1.03x  (n=30)
+   o12        ddf1fd0     130.12 GB/s  gain over first   2.19x  factor over previous  0.98x  (n=30)
+   optimized  5c60be3     131.64 GB/s  gain over first   2.22x  factor over previous  1.01x  (n=30)
+   total gain: 2.22x  (59.36 -> 131.64 GB/s)
+== Hash table sweep (Fig. 1), chunk 8 KiB: 10.91 GB/s at 16384 entries -> 16.55 GB/s at 64 entries, gain 1.52x
+   16384:1.00x  8192:1.01x  4096:1.01x  2048:1.06x  1024:1.24x  512:1.44x  256:1.49x  128:1.51x  64:1.52x
+== Hash table sweep (Fig. 1), chunk 64 KiB: 7.46 GB/s at 16384 entries -> 15.47 GB/s at 64 entries, gain 2.07x
+   16384:1.00x  8192:1.19x  4096:1.25x  2048:1.37x  1024:1.60x  512:1.96x  256:2.03x  128:2.06x  64:2.07x
+== Scientific datasets (Fig. 4): gain of the optimized library over the baseline, compression throughput
+   lz4:
+      miranda_density           4.57 ->    8.62 GB/s ( 1.89x)   decompression   26.15 ->   21.60   ratio 1.61 -> 1.41
+      miranda_pressure          7.29 ->   34.35 GB/s ( 4.71x)   decompression  198.81 ->  246.79   ratio 1.00 -> 1.00
+      miranda_velocityx         7.41 ->   34.18 GB/s ( 4.61x)   decompression  208.90 ->  249.07   ratio 1.00 -> 1.00
+      nyx_baryon_density        7.57 ->   35.64 GB/s ( 4.71x)   decompression  190.90 ->  230.27   ratio 1.00 -> 1.00
+      tti_wavefield             7.30 ->   38.14 GB/s ( 5.22x)   decompression  149.86 ->  196.60   ratio 1.04 -> 1.04
+   cascaded:
+      miranda_density          60.16 ->  133.69 GB/s ( 2.22x)   decompression  206.56 ->  216.44   ratio 1.00 -> 1.00
+      miranda_pressure         59.32 ->  122.65 GB/s ( 2.07x)   decompression  296.81 ->  284.52   ratio 1.00 -> 1.00
+      miranda_velocityx        59.18 ->  121.49 GB/s ( 2.05x)   decompression  296.58 ->  284.17   ratio 1.00 -> 1.00
+      nyx_baryon_density       59.39 ->  131.96 GB/s ( 2.22x)   decompression  289.52 ->  280.46   ratio 1.00 -> 1.00
+      tti_wavefield            61.09 ->  135.59 GB/s ( 2.22x)   decompression  169.37 ->  242.74   ratio 1.03 -> 1.03
+   snappy:
+      miranda_density           4.63 ->    4.60 GB/s ( 1.00x)   decompression   23.96 ->   26.36   ratio 1.62 -> 1.62
+      miranda_pressure         26.60 ->   26.59 GB/s ( 1.00x)   decompression  104.29 ->  144.37   ratio 0.99 -> 0.99
+      miranda_velocityx        26.72 ->   26.72 GB/s ( 1.00x)   decompression  104.82 ->  144.47   ratio 0.99 -> 0.99
+      nyx_baryon_density       27.15 ->   27.13 GB/s ( 1.00x)   decompression   88.28 ->  122.12   ratio 0.99 -> 0.99
+      tti_wavefield            26.56 ->   26.56 GB/s ( 1.00x)   decompression   73.78 ->   97.19   ratio 1.03 -> 1.03
+== Hardware counters of the LZ4 kernel (Tables III and IV)
+   S0 L1 accesses          -  L1->L2 requests          - (-)  L2 misses          -  cycles          0
+   S1 L1 accesses          -  L1->L2 requests          - (-)  L2 misses          -  cycles          0
+   S3 L1 accesses          -  L1->L2 requests          - (-)  L2 misses          -  cycles          0
+   S4 L1 accesses          -  L1->L2 requests          - (-)  L2 misses          -  cycles          0

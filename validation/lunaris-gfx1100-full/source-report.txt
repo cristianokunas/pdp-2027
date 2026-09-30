@@ -1,0 +1,10 @@
+source=/ssd/cakunas/arcto-pdp2027-artifact/src/arcto.bundle
+port=baseline/post-hipify-2026-08-perrep c8bee3f
+optimized=bench/thesis-2026-10-rc1 39a5ee4
+fixtures_sha256:
+  d26a3951f6777fd9ccdb35ca3cc3786ef6af6cedadc57ced8d398a9cc17015c5  ./synth_binary_1mb.bin
+  3ae577f51f02990716912139fa92c2aa8ad8d492eda34007b429e456ea719975  ./synth_random_1mb.bin
+  30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58  ./synth_zeros_1mb.bin
+  748d48b76f9f02bca2b0ea03655fbf46b157b07fd4f7a48372c53ba7af83b8aa  ./tti_64x64x64_mid.bin
+  30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58  ./tti_rsf_64x64x64_t000.bin
+  f7bb363e693f6e85cd8bddee69c6aee3eb4a71252dea8355917bdb26176ccf2d  ./tti_rsf_64x64x64_t050.bin

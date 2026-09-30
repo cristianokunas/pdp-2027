@@ -61,10 +61,22 @@ in `data/inputs/`. The TTI wavefield (719 MB, our own) is fetched from `TTI_URL`
 | K9 | Fig. 3, Table II | Cascaded versions C0 to C5 and the optimized library | 30 to 60 min |
 | K7 | Tables III, IV | hardware counters of the LZ4 kernel in S0, S1, S3, S4 (`rocprofv3`) | 3 min |
 
+Measured on an RX 7900 XT (48-core host): K1 5 min, K4 87 min, K5 10 min, K9 30 min, K7 1 min,
+132 min in total including the builds; `QUICK=1` took 58 min on the same node.
+
 The protocol is the one of Section III: 3 warm-up and 30 timed iterations per configuration,
 median reported, all repetitions kept in `perrep.csv`, chunks of 64 KiB, the dense wavefield
 replicated to 527 MB, and the compressed bytes of every version compared with the reference
 (`expected/*/bytes.csv`) by `expected/compare.py`.
+
+## Validation
+
+`validation/` keeps the analysis output of the runs we made with this artifact, as it comes out of
+`run-all.sh` (`compare.txt`, `numbers.txt`, the tidy CSVs, `env-report.txt`, the log):
+
+| Run | Node | Result |
+|---|---|---|
+| `lunaris-gfx1100-full` | RX 7900 XT, workstation, no sudo, R without packages | byte gate identical (156 sizes); gains within 2 % of the paper; 132 min |
 
 ## Optional steps and their requirements
 

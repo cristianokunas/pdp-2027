@@ -1,0 +1,314 @@
+
+=================== 00 check node (04:26:12)
+date=2026-09-30T04:26:12-03:00
+host=lunaris
+run_id=lunaris-gfx1100-full
+kernel=6.1.0-49-amd64
+runtime=/usr/local/bin/singularity singularity-ce version 4.2.0
+sif=/ssd/cakunas/arcto-pdp2027-artifact/images/arcto_toolchain_rocm701.sif exists=yes sha256=a1a355257a003798
+gfx=gfx1100
+gpu_device=yes
+rocm_smi=		Radeon RX 7900 XT
+nproc=48
+mem_gb=251
+cpu_governor=performance(x48) 
+sudo=no
+rocprofv3=yes
+python3=3.11.14 pandas=3.0.3
+Rscript=4.2.2 r_packages=FALSE
+scratch=/tmp/cakunas/arcto-artifact free_gb=
+data_dir=/ssd/cakunas/arcto-pdp2027-artifact/data/inputs
+results=/ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full
+[check] no passwordless sudo: the CPU governor is left as is, and hardware counters (K7) need counter access
+[check] R packages missing: figures are skipped, CSVs and numbers are still produced
+
+=================== 10 fetch data (04:26:31)
+[fetch] nyx_baryon_density.f32: sha256 ok
+[fetch] miranda_density.f64: sha256 ok
+[fetch] miranda_pressure.f64: sha256 ok
+[fetch] miranda_velocityx.f64: sha256 ok
+[fetch] tti_wavefield.f32: sha256 ok
+[fetch] MANIFEST.tsv: 5 of 5 fields present
+
+=================== 20 prepare source (04:26:45)
+[04:26:45 lunaris-gfx1100-full] cloning /ssd/cakunas/arcto-pdp2027-artifact/src/arcto.bundle
+[04:26:45 lunaris-gfx1100-full] cloning src/zfp.bundle (submodule)
+[04:26:45 lunaris-gfx1100-full] source ok: all pinned commits present
+
+=================== 30 run stages (04:26:45)
+[04:26:45 lunaris-gfx1100-full] == K1 starts ==
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+[snapshot-node] escrito em /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/K1/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cakunas/arcto-artifact/sdrbench-work/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+== ref baseline/post-hipify-2026-08-perrep (c8bee3f, baseline/post-hipify-2026-08-perrep) ==
+  [c8bee3f] lz4 nyx_baryon_density rc=0
+  [c8bee3f] snappy nyx_baryon_density rc=0
+  [c8bee3f] cascaded nyx_baryon_density rc=0
+  [c8bee3f] lz4 miranda_density rc=0
+  [c8bee3f] snappy miranda_density rc=0
+  [c8bee3f] cascaded miranda_density rc=0
+  [c8bee3f] lz4 miranda_pressure rc=0
+  [c8bee3f] snappy miranda_pressure rc=0
+  [c8bee3f] cascaded miranda_pressure rc=0
+  [c8bee3f] lz4 miranda_velocityx rc=0
+  [c8bee3f] snappy miranda_velocityx rc=0
+  [c8bee3f] cascaded miranda_velocityx rc=0
+  [c8bee3f] lz4 tti_wavefield rc=0
+  [c8bee3f] snappy tti_wavefield rc=0
+  [c8bee3f] cascaded tti_wavefield rc=0
+== ref bench/thesis-2026-10-rc1 (39a5ee4, bench/thesis-2026-10-rc1) ==
+  [39a5ee4] lz4 nyx_baryon_density rc=0
+  [39a5ee4] snappy nyx_baryon_density rc=0
+  [39a5ee4] cascaded nyx_baryon_density rc=0
+  [39a5ee4] lz4 miranda_density rc=0
+  [39a5ee4] snappy miranda_density rc=0
+  [39a5ee4] cascaded miranda_density rc=0
+  [39a5ee4] lz4 miranda_pressure rc=0
+  [39a5ee4] snappy miranda_pressure rc=0
+  [39a5ee4] cascaded miranda_pressure rc=0
+  [39a5ee4] lz4 miranda_velocityx rc=0
+  [39a5ee4] snappy miranda_velocityx rc=0
+  [39a5ee4] cascaded miranda_velocityx rc=0
+  [39a5ee4] lz4 tti_wavefield rc=0
+  [39a5ee4] snappy tti_wavefield rc=0
+  [39a5ee4] cascaded tti_wavefield rc=0
+python3: can't open file '/ssd/cakunas/arcto-pdp2027-artifact/lib/experiments/sdrbench/summarize.py': [Errno 2] No such file or directory
+===== SDRBENCH DONE =====
+resultados: /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/K1 (summary.txt)
+[04:31:15 lunaris-gfx1100-full] == K1 ok ==
+[04:31:15 lunaris-gfx1100-full] == K4 starts ==
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/K4/chunk65536/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cakunas/arcto-artifact/K4-work-c65536/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)
+[04:46:50 lunaris-gfx1100-full] K4 ht=16384 chunk=65536: 30 runs
+[04:48:11 lunaris-gfx1100-full] K4 ht=8192 chunk=65536: 30 runs
+[04:49:31 lunaris-gfx1100-full] K4 ht=4096 chunk=65536: 30 runs
+[04:50:50 lunaris-gfx1100-full] K4 ht=2048 chunk=65536: 30 runs
+[04:52:09 lunaris-gfx1100-full] K4 ht=1024 chunk=65536: 30 runs
+[04:53:27 lunaris-gfx1100-full] K4 ht=512 chunk=65536: 30 runs
+[04:54:44 lunaris-gfx1100-full] K4 ht=256 chunk=65536: 30 runs
+[04:56:02 lunaris-gfx1100-full] K4 ht=128 chunk=65536: 30 runs
+[04:57:19 lunaris-gfx1100-full] K4 ht=64 chunk=65536: 30 runs
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/K4/chunk8192/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cakunas/arcto-artifact/K4-work-c8192/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake:-DUSE_WARPSIZE_32=ON flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)
+[05:18:24 lunaris-gfx1100-full] K4 ht=16384 chunk=8192: 30 runs
+[05:23:25 lunaris-gfx1100-full] K4 ht=8192 chunk=8192: 30 runs
+[05:28:25 lunaris-gfx1100-full] K4 ht=4096 chunk=8192: 30 runs
+[05:33:25 lunaris-gfx1100-full] K4 ht=2048 chunk=8192: 30 runs
+[05:38:24 lunaris-gfx1100-full] K4 ht=1024 chunk=8192: 30 runs
+[05:43:24 lunaris-gfx1100-full] K4 ht=512 chunk=8192: 30 runs
+[05:48:23 lunaris-gfx1100-full] K4 ht=256 chunk=8192: 30 runs
+[05:53:22 lunaris-gfx1100-full] K4 ht=128 chunk=8192: 30 runs
+[05:58:20 lunaris-gfx1100-full] K4 ht=64 chunk=8192: 30 runs
+[05:58:20 lunaris-gfx1100-full] == K4 ok ==
+[05:58:20 lunaris-gfx1100-full] == K5 starts ==
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/K5/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cakunas/arcto-artifact/K5-work/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] 8c9d684  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[1] gate 8c9d684 registrado
+[1] perf 8c9d684 rc=0
+[2] 61a3e6c  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[2] gate 61a3e6c registrado
+[2] perf 61a3e6c rc=0
+[3] 998ea9a  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[3] gate 998ea9a registrado
+[3] perf 998ea9a rc=0
+[4] 5658ba5  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[4] gate 5658ba5 registrado
+[4] perf 5658ba5 rc=0
+[5] a1c1328  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[5] gate a1c1328 registrado
+[5] perf a1c1328 rc=0
+[6] 33b3909  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[6] gate 33b3909 registrado
+[6] perf 33b3909 rc=0
+[7] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  cmake:-DUSE_WARPSIZE_32=ON flags:
+[7] gate 5c60be3 registrado
+[7] perf 5c60be3 rc=0
+===== SWEEP DONE =====
+resultados: /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/K5 (summary.txt)
+[06:08:41 lunaris-gfx1100-full] == K5 ok ==
+[06:08:41 lunaris-gfx1100-full] == K9 starts ==
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/K9/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cakunas/arcto-artifact/K9-work/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] 777135f  (bench: duplicate chunks without a self-range insert (-x prod)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[1] gate 777135f registrado
+[1] perf 777135f rc=0
+[2] 512834e  (cascaded: __launch_bounds__ on the batched compression/decom)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[2] gate 512834e registrado
+[2] perf 512834e rc=0
+[3] 7ef2ea4  (cascaded: 256-thread blocks on wave64 targets [CAS-S1])  cmake:-DUSE_WARPSIZE_32=ON flags:
+[3] gate 7ef2ea4 registrado
+[3] perf 7ef2ea4 rc=0
+[4] e48d24c  (cascaded(comp): single-pass min/max in get_for_bitwidth [CAS)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[4] gate e48d24c registrado
+[4] perf e48d24c rc=0
+[5] d7a572b  (cascaded: BLOCK_SCAN_WARP_SCANS for the RLE/delta block scan)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[5] gate d7a572b registrado
+[5] perf d7a572b rc=0
+[6] f05fa5f  (cascaded(decomp): RLE count bit-unpack scratch aliases the d)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[6] gate f05fa5f registrado
+[6] perf f05fa5f rc=0
+[7] 8fa0cd5  (cascaded(decomp): multi-item block scan in delta decompressi)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[7] gate 8fa0cd5 registrado
+[7] perf 8fa0cd5 rc=0
+[8] de53021  (cascaded(decomp): load-balanced expansion of long RLE runs [)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[8] gate de53021 registrado
+[8] perf de53021 rc=0
+[9] bfbe09a  (cascaded(comp): incremental input-window indices in block_bi)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[9] gate bfbe09a registrado
+[9] perf bfbe09a rc=0
+[10] 9dd9203  (cascaded(comp): RLE compression reads each thread's slab int)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[10] gate 9dd9203 registrado
+[10] perf 9dd9203 rc=0
+[11] c375cab  (cascaded(comp): 32-bit block scan for the in-chunk run count)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[11] gate c375cab registrado
+[11] perf c375cab rc=0
+[12] 725a536  (cascaded: 16-byte cooperative copies for the chunk, layer an)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[12] gate 725a536 registrado
+[12] perf 725a536 rc=0
+[13] b489c28  (cascaded(comp): deterministic compressed bytes — zero the )  cmake:-DUSE_WARPSIZE_32=ON flags:
+[13] gate b489c28 registrado
+[13] perf b489c28 rc=0
+[14] 4e87813  (cascaded(comp): no delta layer on a chunk with no elements l)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[14] gate 4e87813 registrado
+[14] perf 4e87813 rc=0
+[15] 8f05c42  (cascaded(decomp): keep the element loop for the final LDS->g)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[15] gate 8f05c42 registrado
+[15] perf 8f05c42 rc=0
+[16] 4498adf  (cascaded(decomp): balanced RLE fill only when one run domina)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[16] gate 4498adf registrado
+[16] perf 4498adf rc=0
+[17] 9da953c  (cascaded(decomp): undo the layers in the encoder's order —)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[17] gate 9da953c registrado
+[17] perf 9da953c rc=0
+[18] ddf1fd0  (cascaded(decomp): wave-local balanced RLE expansion (wave ba)  cmake:-DUSE_WARPSIZE_32=ON flags:
+[18] gate ddf1fd0 registrado
+[18] perf ddf1fd0 rc=0
+[19] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  cmake:-DUSE_WARPSIZE_32=ON flags:
+[19] gate 5c60be3 registrado
+[19] perf 5c60be3 rc=0
+===== SWEEP DONE =====
+resultados: /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/K9 (summary.txt)
+[06:38:03 lunaris-gfx1100-full] == K9 ok ==
+[06:38:03 lunaris-gfx1100-full] == K7 starts ==
+[06:38:07 lunaris-gfx1100-full] K7: group TCP_TOTAL_CACHE_ACCESSES_sum not available for 8c9d684 (recorded)
+[06:38:08 lunaris-gfx1100-full] K7: group TCC_HIT_sum not available for 8c9d684 (recorded)
+[06:38:15 lunaris-gfx1100-full] K7: group TCP_TOTAL_CACHE_ACCESSES_sum not available for 61a3e6c (recorded)
+[06:38:17 lunaris-gfx1100-full] K7: group TCC_HIT_sum not available for 61a3e6c (recorded)
+[06:38:24 lunaris-gfx1100-full] K7: group TCP_TOTAL_CACHE_ACCESSES_sum not available for 5658ba5 (recorded)
+[06:38:25 lunaris-gfx1100-full] K7: group TCC_HIT_sum not available for 5658ba5 (recorded)
+[06:38:32 lunaris-gfx1100-full] K7: group TCP_TOTAL_CACHE_ACCESSES_sum not available for a1c1328 (recorded)
+[06:38:34 lunaris-gfx1100-full] K7: group TCC_HIT_sum not available for a1c1328 (recorded)
+[06:38:39 lunaris-gfx1100-full] == K7 ok ==
+
+=================== 40 analyze (06:38:39)
+[tidy] perrep.csv: 1680 rows
+[tidy] fields.csv: 30 rows
+[tidy] lineage.csv: 26 rows
+[tidy] bytes.csv: 156 rows
+[tidy] htsweep.csv: 18 rows
+[tidy] pmc.csv: 4 rows
+[06:38:39 lunaris-gfx1100-full] numbers: /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full/analysis/numbers.txt
+[compare] run gfx=gfx1100 (32-thread wavefronts); reference: RX7900XT-gfx1100 (same GPU)
+[compare] byte gate: 156 compressed sizes identical to the reference
+[compare] lz4 total gain: 4.86x here, 4.88x in the reference
+    S1: x2.23 (reference x2.23)
+    S2: x2.13 (reference x2.16)
+    S3: x0.94 (reference x0.93)
+    S4: x1.09 (reference x1.09)
+[compare] cascaded total gain: 2.22x here, 2.17x in the reference
+    C1: x1.00 (reference x1.00)
+    C2: x1.65 (reference x1.67)
+    C3: x1.01 (reference x1.00)
+    C4: x1.14 (reference x1.14)
+    C5: x1.17 (reference x1.20)
+[compare] hash table sweep, chunk 8 KiB: gain 1.52x here, 1.50x in the reference
+[compare] hash table sweep, chunk 64 KiB: gain 2.07x here, 2.06x in the reference
+[compare] lz4 on the fields: gains 1.9 to 5.2x here, 1.9 to 5.2x in the reference
+[compare] cascaded on the fields: gains 2.1 to 2.2x here, 2.1 to 2.3x in the reference
+[compare] RESULT: consistent with the paper
+[06:38:39 lunaris-gfx1100-full] R packages not available: figures skipped (install ggplot2 dplyr tidyr readr scales patchwork and rerun bin/40-analyze.sh)
+
+=================== 50 pack (06:38:39)
+[06:38:39 lunaris-gfx1100-full] packed: /ssd/cakunas/arcto-pdp2027-artifact/results/artifact-lunaris-gfx1100-full-20260930-0638.zip (940K)
+
+[run-all] done in 132 min. Results: /ssd/cakunas/arcto-pdp2027-artifact/results/lunaris-gfx1100-full
