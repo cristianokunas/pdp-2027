@@ -1,0 +1,7 @@
+images/*.sif
+images/*.sha256
+data/inputs/*
+!data/inputs/.gitkeep
+results/*
+!results/.gitkeep
+*.zip
