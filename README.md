@@ -3,7 +3,7 @@
 This repository reproduces the measurements of the paper on any node with an AMD GPU: the LZ4
 hash table sweep (Fig. 1), the LZ4 and Cascaded version ladders (Figs. 2 and 3, Table II), the
 five scientific datasets (Fig. 4) and, where hardware counters are accessible, the counters of
-the LZ4 kernel (Tables III and IV). One script runs everything and packs the results in a zip.
+the LZ4 kernel (Table III). One script runs everything and packs the results in a zip.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ the LZ4 kernel (Tables III and IV). One script runs everything and packs the res
 | Apptainer or Singularity | everything | the compiler, the ROCm user space and the benchmarks live in the container |
 | Python 3 with pandas | analysis | for the tidy CSVs and the numbers |
 | R with ggplot2, dplyr, tidyr, readr, scales, patchwork | figures only | the analysis still produces CSVs and numbers without R |
-| `rocprofv3` on the host and access to hardware counters | K7 only (Tables III, IV) | optional; on Grid'5000 this needs a deployed image (kadeploy) |
+| `rocprofv3` on the host and access to hardware counters | K7 only (Table III) | optional; on Grid'5000 this needs a deployed image (kadeploy) |
 | passwordless `sudo` | optional | only to set the CPU frequency governor (the paper used `performance`); otherwise the current governor is recorded |
 | about 20 GB of local disk, 3 to 4 hours of one GPU | full protocol | `QUICK=1` runs a 30-minute smoke version |
 
@@ -59,7 +59,7 @@ in `data/inputs/`. The TTI wavefield (719 MB, our own) is fetched from `TTI_URL`
 | K4 | Fig. 1 | ported LZ4 with the hash table from 16384 to 64 entries, 64 KiB and 8 KiB chunks, one process per repetition | 1 to 2 h |
 | K5 | Fig. 2, Table II | LZ4 versions S0 to S4 and the optimized library: byte gate on six fixtures, then 30 repetitions | 15 to 25 min |
 | K9 | Fig. 3, Table II | Cascaded versions C0 to C5 and the optimized library | 30 to 60 min |
-| K7 | Tables III, IV | hardware counters of the LZ4 kernel in S0, S1, S3, S4 (`rocprofv3`) | 3 min |
+| K7 | Table III | hardware counters of the LZ4 kernel in S0, S1, S3, S4 (`rocprofv3`) | 3 min |
 
 Measured on an RX 7900 XT (48-core host): K1 5 min, K4 87 min, K5 10 min, K9 30 min, K7 1 min,
 132 min in total including the builds; `QUICK=1` took 58 min on the same node.
