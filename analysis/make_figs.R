@@ -21,7 +21,7 @@ if (!is.null(hs) && nrow(hs) > 0) {
     geom_vline(xintercept = 16, linetype = "dashed", colour = "grey55", linewidth = 0.35) +
     scale_x_continuous(trans = scales::compose_trans("log10", "reverse"), breaks = sort(unique(hs$kb)), labels = function(x) ifelse(x >= 1, sprintf("%g", x), sprintf("%.3g", x))) +
     scale_colour_manual(values = c(OI[["blue"]], OI[["verm"]])) +
-    labs(x = "hash table per wavefront (KB)", y = "gain over the default table size", title = RUN) + theme_paper()
+    labs(x = "hash table per wavefront (KiB)", y = "gain over the default table size", title = RUN) + theme_paper()
   save_fig(p, "fig1_hashtable", 3.5, 2.2)
 }
 # ---- Figs. 2 and 3: lineage tracks (one bar: each segment is one version applied to the previous one)

@@ -66,7 +66,7 @@ Measured on an RX 7900 XT (48-core host): K1 5 min, K4 87 min, K5 10 min, K9 30 
 
 The protocol is the one of Section III: 3 warm-up and 30 timed iterations per configuration,
 median reported, all repetitions kept in `perrep.csv`, chunks of 64 KiB, the dense wavefield
-replicated to 527 MB, and the compressed bytes of every version compared with the reference
+replicated to 538 MB, and the compressed bytes of every version compared with the reference
 (`expected/*/bytes.csv`) by `expected/compare.py`.
 
 ## Validation

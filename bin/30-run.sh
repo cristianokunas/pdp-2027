@@ -13,7 +13,7 @@ set -o pipefail
 # shellcheck disable=SC1091
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 SWEEP="$ARTIFACT_ROOT/lib/singularity/commit-sweep.sh"; SDRB="$ARTIFACT_ROOT/lib/experiments/sdrbench/sdrbench-run.sh"
-FIX=tests/data/tti_rsf_64x64x64_t050.bin   # the dense wavefield fixture, replicated 512 times (527 MB) by the benchmark
+FIX=tests/data/tti_rsf_64x64x64_t050.bin   # the dense wavefield fixture, replicated 512 times, 513 copies in total (538 MB) by the benchmark
 CHUNK=65536; DUP=512
 if [ "$QUICK" = 1 ]; then REPS=5; HT_SIZES="16384 4096 1024 256 64"; K4_CHUNKS="65536"; else HT_SIZES="16384 8192 4096 2048 1024 512 256 128 64"; K4_CHUNKS="65536 8192"; fi
 export REPS WARMUP
