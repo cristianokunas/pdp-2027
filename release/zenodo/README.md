@@ -31,6 +31,7 @@ Steps, once:
 `ZENODO_HOST=sandbox.zenodo.org` (with a token from the sandbox) rehearses the whole flow on
 a disposable copy of Zenodo.
 
-To confirm before `create`: the sentence of `metadata.json` on the origin of the wavefield
-(simulation, grid and time step of the snapshot); it is written from the paper and from the file,
-not from the simulation log.
+Origin of the wavefield (from `compression-experiments/scripts/prepare_rsf_testdata.sh`, which made
+the file): the Fletcher TTI run on a 448^3 grid with 201 snapshots, converted from RSF, extraction
+starting at the middle of the run and rounded down to whole snapshots, so the 719 MB file holds two
+consecutive snapshots (2 x 448^3 x 4 bytes).

@@ -53,7 +53,7 @@ status() {
   r=$(curl -sS "${auth[@]}" "$API/$1") || die "status failed"
   echo "state=$(echo "$r" | jget state)  submitted=$(echo "$r" | jget submitted)  doi=$(echo "$r" | jget metadata.prereserve_doi.doi)  title=$(echo "$r" | jget metadata.title | cut -c1-70)"
   echo "$r" | python3 -c 'import json,sys
-for f in json.load(sys.stdin).get("files", []): print(f"  {f['filename']:40s} {f['filesize']:>14,d} B  {f['checksum']}")'
+for f in json.load(sys.stdin).get("files", []): print("  %-40s %14s B  %s" % (f["filename"], format(f["filesize"], ","), f["checksum"]))'
 }
 publish() {
   echo "[zenodo] publishing $1 makes the record public and the DOI permanent. Type the id to confirm:"; read -r c; [ "$c" = "$1" ] || die "aborted"

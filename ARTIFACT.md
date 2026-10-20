@@ -23,12 +23,12 @@ The scripts in `lib/` are frozen copies of the measurement harness (`commit-swee
 `container/toolchain.def`: Ubuntu 24.04, ROCm 7.0.1. Image used for the paper:
 `arcto_toolchain_rocm701.sif`, 6 227 292 160 bytes,
 sha256 `a1a355257a0037981fe03477d19735cbce8886385485b812295e2872d347494e`. It is distributed with the
-wavefield through the Zenodo record described in `release/zenodo/` (DOI listed at acceptance).
+wavefield through the Zenodo record 10.5281/zenodo.23487007 (`release/zenodo/`), published at acceptance.
 
 ## Datasets
 
 See `protocol/data.sha256`: NYX baryon density (SDRBench, Zenodo 7164063), Miranda density,
-pressure and velocity x (SDRBench), and the TTI wavefield (448 x 448 x 896 float32, ours).
+pressure and velocity x (SDRBench), and the TTI wavefield (448 x 448 x 896 float32, ours; Zenodo record 10.5281/zenodo.23487007).
 The six 1 MB fixtures of the byte gate are `tests/data/*.bin` in the ARCTO source.
 
 ## Reference measurements
