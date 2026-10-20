@@ -44,8 +44,9 @@ stage_K4() { # the ported kernel with -D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=N: builds
   local C W B i N R rc=0 CF="$ARTIFACT_ROOT/protocol/commits-hashtable.txt"
   for C in $K4_CHUNKS; do
     W="$SCRATCH/K4-work-c$C/arcto"
-    bash "$SWEEP" --sif "$SIF" --source "$ARCTO_SOURCE" --commits "$CF" --out "$STAGE_DIR/chunk$C" --work "$SCRATCH/K4-work-c$C" \
-      --reps 1 --chunk "$C" --dup "$DUP" --input "$FIX" || true    # this benchmark has no per-repetition output: reps run below
+    # the sweep builds the nine table sizes and runs the byte gate; this benchmark has no per-repetition output, so the repetitions run below
+    SWEEP_ALLOW_EMPTY=1 bash "$SWEEP" --sif "$SIF" --source "$ARCTO_SOURCE" --commits "$CF" --out "$STAGE_DIR/chunk$C" --work "$SCRATCH/K4-work-c$C" \
+      --reps 1 --chunk "$C" --dup "$DUP" --input "$FIX" || true
     i=0; mkdir -p "$STAGE_DIR/runs"
     for N in 16384 8192 4096 2048 1024 512 256 128 64; do
       i=$((i+1)); B=build_f3e70b7; [ $i -gt 1 ] && B=build_f3e70b7_v$i

@@ -191,7 +191,11 @@ grep -vE '^\s*(#|$)' "$COMMITS" | while read -r REF FLAGS; do
 done
 
 # nunca declarar sucesso sem resultado: o smoke pegou exatamente isso
-[ -s "$OUTDIR/perrep.csv" ] || { echo "ERRO: nenhum resultado produzido (veja o log acima)" >&2; exit 1; }
+if [ ! -s "$OUTDIR/perrep.csv" ]; then
+  # SWEEP_ALLOW_EMPTY=1: the caller only wants the builds and the byte gate (the artifact K4 runs its repetitions itself)
+  [ "${SWEEP_ALLOW_EMPTY:-0}" = 1 ] && { echo "[sweep] no perrep.csv: builds and byte gate only (SWEEP_ALLOW_EMPTY=1)"; exit 0; }
+  echo "ERRO: nenhum resultado produzido (veja o log acima)" >&2; exit 1
+fi
 
 # --- summary -----------------------------------------------------------------
 python3 - "$OUTDIR" > "$OUTDIR/summary.txt" <<'PY'
