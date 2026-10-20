@@ -77,6 +77,7 @@ replicated to 538 MB, and the compressed bytes of every version compared with th
 | Run | Node | Result |
 |---|---|---|
 | `lunaris-gfx1100-full` | RX 7900 XT, workstation, no sudo, R without packages | byte gate identical (156 sizes); gains within 2 % of the paper; 132 min |
+| `sdumont2nd4010-gfx942-full` | MI300A, Slurm node, no sudo, counters readable, no R | byte gate identical (156 sizes); gains within 2 % of the paper, counters within 10 %; 137 min |
 
 ## Optional steps and their requirements
 

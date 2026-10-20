@@ -1,0 +1,18 @@
+[compare] run gfx=gfx942 (64-thread wavefronts); reference: MI300A-gfx942 (same GPU)
+[compare] byte gate: 156 compressed sizes identical to the reference
+[compare] lz4 total gain: 13.48x here, 13.39x in the reference
+    S1: x1.37 (reference x1.36)
+    S2: x1.64 (reference x1.64)
+    S3: x5.03 (reference x5.05)
+    S4: x1.20 (reference x1.20)
+[compare] cascaded total gain: 3.84x here, 3.84x in the reference
+    C1: x1.63 (reference x1.64)
+    C2: x1.58 (reference x1.58)
+    C3: x1.16 (reference x1.15)
+    C4: x1.16 (reference x1.16)
+    C5: x1.14 (reference x1.15)
+[compare] hash table sweep, chunk 8 KiB: gain 1.27x here, 1.27x in the reference
+[compare] hash table sweep, chunk 64 KiB: gain 1.34x here, 1.34x in the reference
+[compare] lz4 on the fields: gains 4.8 to 14.4x here, 4.8 to 14.7x in the reference
+[compare] cascaded on the fields: gains 3.4 to 4.0x here, 3.4 to 4.0x in the reference
+[compare] RESULT: consistent with the paper

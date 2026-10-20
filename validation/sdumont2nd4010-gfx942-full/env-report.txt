@@ -1,0 +1,19 @@
+date=2026-10-19T21:32:22-03:00
+host=sdumont2nd4010
+run_id=sdumont2nd4010-gfx942
+kernel=5.14.0-427.35.1.el9_4.x86_64
+runtime=/usr/bin/singularity SingularityPRO version 4.3.1-1.el9
+sif=/petrobr/parceirosbr/home/cristiano.kunas/arcto_toolchain_rocm701.sif exists=yes sha256=a1a355257a003798
+gfx=gfx942
+gpu_device=yes
+rocm_smi=		AMD Instinct MI300A
+nproc=48
+mem_gb=250
+cpu_governor=performance(x48) 
+sudo=no
+rocprofv3=yes
+python3=3.9.18 pandas=no
+Rscript=no r_packages=FALSE
+scratch=/tmp/cristiano.kunas/arcto-artifact free_gb=
+data_dir=/petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/data/inputs
+results=/petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942

@@ -1,0 +1,310 @@
+[launch] 2026-10-19T21:32:22-03:00 host=sdumont2nd4010 slurm_job=717177
+GPU[0]		: Max Graphics Package Power (W): 760.0
+GPU[1]		: Max Graphics Package Power (W): 760.0
+
+=================== 00 check node (21:32:22)
+date=2026-10-19T21:32:22-03:00
+host=sdumont2nd4010
+run_id=sdumont2nd4010-gfx942
+kernel=5.14.0-427.35.1.el9_4.x86_64
+runtime=/usr/bin/singularity SingularityPRO version 4.3.1-1.el9
+sif=/petrobr/parceirosbr/home/cristiano.kunas/arcto_toolchain_rocm701.sif exists=yes sha256=a1a355257a003798
+gfx=gfx942
+gpu_device=yes
+rocm_smi=		AMD Instinct MI300A
+nproc=48
+mem_gb=250
+cpu_governor=performance(x48) 
+sudo=no
+rocprofv3=yes
+python3=3.9.18 pandas=no
+Rscript=no r_packages=FALSE
+scratch=/tmp/cristiano.kunas/arcto-artifact free_gb=
+data_dir=/petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/data/inputs
+results=/petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942
+[check] no passwordless sudo: the CPU governor is left as is, and hardware counters (K7) need counter access
+[check] R packages missing: figures are skipped, CSVs and numbers are still produced
+
+=================== 10 fetch data (21:32:28)
+[fetch] tti_wavefield.f32 <- /petrobr/parceirosbr/home/cristiano.kunas/sdrbench-data/tti_wavefield.f32
+[fetch] nyx_baryon_density.f32: sha256 ok
+[fetch] miranda_density.f64: sha256 ok
+[fetch] miranda_pressure.f64: sha256 ok
+[fetch] miranda_velocityx.f64: sha256 ok
+[fetch] tti_wavefield.f32: sha256 ok
+[fetch] MANIFEST.tsv: 5 of 5 fields present
+
+=================== 20 prepare source (21:32:41)
+[21:32:41 sdumont2nd4010-gfx942] cloning /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/src/arcto.bundle
+[21:32:42 sdumont2nd4010-gfx942] cloning src/zfp.bundle (submodule)
+[21:32:42 sdumont2nd4010-gfx942] source ok: all pinned commits present
+
+=================== 30 run stages (21:32:42)
+[21:32:42 sdumont2nd4010-gfx942] == K1 starts ==
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+[snapshot-node] escrito em /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/K1/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cristiano.kunas/arcto-artifact/sdrbench-work/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+== ref baseline/post-hipify-2026-08-perrep (c8bee3f, baseline/post-hipify-2026-08-perrep) ==
+  [c8bee3f] lz4 nyx_baryon_density rc=0
+  [c8bee3f] snappy nyx_baryon_density rc=0
+  [c8bee3f] cascaded nyx_baryon_density rc=0
+  [c8bee3f] lz4 miranda_density rc=0
+  [c8bee3f] snappy miranda_density rc=0
+  [c8bee3f] cascaded miranda_density rc=0
+  [c8bee3f] lz4 miranda_pressure rc=0
+  [c8bee3f] snappy miranda_pressure rc=0
+  [c8bee3f] cascaded miranda_pressure rc=0
+  [c8bee3f] lz4 miranda_velocityx rc=0
+  [c8bee3f] snappy miranda_velocityx rc=0
+  [c8bee3f] cascaded miranda_velocityx rc=0
+  [c8bee3f] lz4 tti_wavefield rc=0
+  [c8bee3f] snappy tti_wavefield rc=0
+  [c8bee3f] cascaded tti_wavefield rc=0
+== ref bench/thesis-2026-10-rc1 (39a5ee4, bench/thesis-2026-10-rc1) ==
+  [39a5ee4] lz4 nyx_baryon_density rc=0
+  [39a5ee4] snappy nyx_baryon_density rc=0
+  [39a5ee4] cascaded nyx_baryon_density rc=0
+  [39a5ee4] lz4 miranda_density rc=0
+  [39a5ee4] snappy miranda_density rc=0
+  [39a5ee4] cascaded miranda_density rc=0
+  [39a5ee4] lz4 miranda_pressure rc=0
+  [39a5ee4] snappy miranda_pressure rc=0
+  [39a5ee4] cascaded miranda_pressure rc=0
+  [39a5ee4] lz4 miranda_velocityx rc=0
+  [39a5ee4] snappy miranda_velocityx rc=0
+  [39a5ee4] cascaded miranda_velocityx rc=0
+  [39a5ee4] lz4 tti_wavefield rc=0
+  [39a5ee4] snappy tti_wavefield rc=0
+  [39a5ee4] cascaded tti_wavefield rc=0
+python3: can't open file '/petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/lib/experiments/sdrbench/summarize.py': [Errno 2] No such file or directory
+===== SDRBENCH DONE =====
+resultados: /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/K1 (summary.txt)
+[21:38:04 sdumont2nd4010-gfx942] == K1 ok ==
+[21:38:04 sdumont2nd4010-gfx942] == K4 starts ==
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/K4/chunk65536/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cristiano.kunas/arcto-artifact/K4-work-c65536/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)
+[21:56:10 sdumont2nd4010-gfx942] K4 ht=16384 chunk=65536: 30 runs
+[21:57:46 sdumont2nd4010-gfx942] K4 ht=8192 chunk=65536: 30 runs
+[21:59:20 sdumont2nd4010-gfx942] K4 ht=4096 chunk=65536: 30 runs
+[22:00:55 sdumont2nd4010-gfx942] K4 ht=2048 chunk=65536: 30 runs
+[22:02:31 sdumont2nd4010-gfx942] K4 ht=1024 chunk=65536: 30 runs
+[22:04:03 sdumont2nd4010-gfx942] K4 ht=512 chunk=65536: 30 runs
+[22:05:37 sdumont2nd4010-gfx942] K4 ht=256 chunk=65536: 30 runs
+[22:07:09 sdumont2nd4010-gfx942] K4 ht=128 chunk=65536: 30 runs
+[22:08:39 sdumont2nd4010-gfx942] K4 ht=64 chunk=65536: 30 runs
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/K4/chunk8192/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cristiano.kunas/arcto-artifact/K4-work-c8192/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] f3e70b7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=16384
+[1] gate f3e70b7 registrado
+[1] perf f3e70b7 rc=0
+[2] f3e70b7_v2  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=8192
+[2] gate f3e70b7_v2 registrado
+[2] perf f3e70b7_v2 rc=0
+[3] f3e70b7_v3  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=4096
+[3] gate f3e70b7_v3 registrado
+[3] perf f3e70b7_v3 rc=0
+[4] f3e70b7_v4  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=2048
+[4] gate f3e70b7_v4 registrado
+[4] perf f3e70b7_v4 rc=0
+[5] f3e70b7_v5  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=1024
+[5] gate f3e70b7_v5 registrado
+[5] perf f3e70b7_v5 rc=0
+[6] f3e70b7_v6  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=512
+[6] gate f3e70b7_v6 registrado
+[6] perf f3e70b7_v6 rc=0
+[7] f3e70b7_v7  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=256
+[7] gate f3e70b7_v7 registrado
+[7] perf f3e70b7_v7 rc=0
+[8] f3e70b7_v8  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=128
+[8] gate f3e70b7_v8 registrado
+[8] perf f3e70b7_v8 rc=0
+[9] f3e70b7_v9  (feat(lz4): make MAX_HASH_TABLE_SIZE overridable at build tim)  cmake: flags:-D ARCTO_LZ4_MAX_HASH_TABLE_SIZE=64
+[9] gate f3e70b7_v9 registrado
+[9] perf f3e70b7_v9 rc=0
+ERRO: nenhum resultado produzido (veja o log acima)
+[22:30:42 sdumont2nd4010-gfx942] K4 ht=16384 chunk=8192: 30 runs
+[22:34:56 sdumont2nd4010-gfx942] K4 ht=8192 chunk=8192: 30 runs
+[22:38:59 sdumont2nd4010-gfx942] K4 ht=4096 chunk=8192: 30 runs
+[22:43:02 sdumont2nd4010-gfx942] K4 ht=2048 chunk=8192: 30 runs
+[22:47:02 sdumont2nd4010-gfx942] K4 ht=1024 chunk=8192: 30 runs
+[22:51:01 sdumont2nd4010-gfx942] K4 ht=512 chunk=8192: 30 runs
+[22:54:58 sdumont2nd4010-gfx942] K4 ht=256 chunk=8192: 30 runs
+[22:58:55 sdumont2nd4010-gfx942] K4 ht=128 chunk=8192: 30 runs
+[23:02:55 sdumont2nd4010-gfx942] K4 ht=64 chunk=8192: 30 runs
+[23:02:55 sdumont2nd4010-gfx942] == K4 ok ==
+[23:02:55 sdumont2nd4010-gfx942] == K5 starts ==
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/K5/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cristiano.kunas/arcto-artifact/K5-work/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] 8c9d684  (bench: duplicate chunks without a self-range insert (-x prod)  cmake: flags:
+[1] gate 8c9d684 registrado
+[1] perf 8c9d684 rc=0
+[2] 61a3e6c  (bench: duplicate chunks without a self-range insert (-x prod)  cmake: flags:
+[2] gate 61a3e6c registrado
+[2] perf 61a3e6c rc=0
+[3] 998ea9a  (bench: duplicate chunks without a self-range insert (-x prod)  cmake: flags:
+[3] gate 998ea9a registrado
+[3] perf 998ea9a rc=0
+[4] 5658ba5  (bench: duplicate chunks without a self-range insert (-x prod)  cmake: flags:
+[4] gate 5658ba5 registrado
+[4] perf 5658ba5 rc=0
+[5] a1c1328  (bench: duplicate chunks without a self-range insert (-x prod)  cmake: flags:
+[5] gate a1c1328 registrado
+[5] perf a1c1328 rc=0
+[6] 33b3909  (bench: duplicate chunks without a self-range insert (-x prod)  cmake: flags:
+[6] gate 33b3909 registrado
+[6] perf 33b3909 rc=0
+[7] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  cmake: flags:
+[7] gate 5c60be3 registrado
+[7] perf 5c60be3 rc=0
+===== SWEEP DONE =====
+resultados: /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/K5 (summary.txt)
+[23:15:02 sdumont2nd4010-gfx942] == K5 ok ==
+[23:15:02 sdumont2nd4010-gfx942] == K9 starts ==
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+HIP OK 20
+[snapshot-node] escrito em /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/K9/node-snapshot (31 arquivos; veja SUMMARY.txt e MANIFEST.txt)
+Submodule 'third_party/zfp' (https://github.com/LLNL/zfp.git) registered for path 'third_party/zfp'
+Cloning into '/tmp/cristiano.kunas/arcto-artifact/K9-work/arcto/third_party/zfp'...
+done.
+Submodule path 'third_party/zfp': checked out 'cccbb9d5e69a2998f63eb06153ca3b7b63901b56'
+[1] 777135f  (bench: duplicate chunks without a self-range insert (-x prod)  cmake: flags:
+[1] gate 777135f registrado
+[1] perf 777135f rc=0
+[2] 512834e  (cascaded: __launch_bounds__ on the batched compression/decom)  cmake: flags:
+[2] gate 512834e registrado
+[2] perf 512834e rc=0
+[3] 7ef2ea4  (cascaded: 256-thread blocks on wave64 targets [CAS-S1])  cmake: flags:
+[3] gate 7ef2ea4 registrado
+[3] perf 7ef2ea4 rc=0
+[4] e48d24c  (cascaded(comp): single-pass min/max in get_for_bitwidth [CAS)  cmake: flags:
+[4] gate e48d24c registrado
+[4] perf e48d24c rc=0
+[5] d7a572b  (cascaded: BLOCK_SCAN_WARP_SCANS for the RLE/delta block scan)  cmake: flags:
+[5] gate d7a572b registrado
+[5] perf d7a572b rc=0
+[6] f05fa5f  (cascaded(decomp): RLE count bit-unpack scratch aliases the d)  cmake: flags:
+[6] gate f05fa5f registrado
+[6] perf f05fa5f rc=0
+[7] 8fa0cd5  (cascaded(decomp): multi-item block scan in delta decompressi)  cmake: flags:
+[7] gate 8fa0cd5 registrado
+[7] perf 8fa0cd5 rc=0
+[8] de53021  (cascaded(decomp): load-balanced expansion of long RLE runs [)  cmake: flags:
+[8] gate de53021 registrado
+[8] perf de53021 rc=0
+[9] bfbe09a  (cascaded(comp): incremental input-window indices in block_bi)  cmake: flags:
+[9] gate bfbe09a registrado
+[9] perf bfbe09a rc=0
+[10] 9dd9203  (cascaded(comp): RLE compression reads each thread's slab int)  cmake: flags:
+[10] gate 9dd9203 registrado
+[10] perf 9dd9203 rc=0
+[11] c375cab  (cascaded(comp): 32-bit block scan for the in-chunk run count)  cmake: flags:
+[11] gate c375cab registrado
+[11] perf c375cab rc=0
+[12] 725a536  (cascaded: 16-byte cooperative copies for the chunk, layer an)  cmake: flags:
+[12] gate 725a536 registrado
+[12] perf 725a536 rc=0
+[13] b489c28  (cascaded(comp): deterministic compressed bytes — zero the he)  cmake: flags:
+[13] gate b489c28 registrado
+[13] perf b489c28 rc=0
+[14] 4e87813  (cascaded(comp): no delta layer on a chunk with no elements l)  cmake: flags:
+[14] gate 4e87813 registrado
+[14] perf 4e87813 rc=0
+[15] 8f05c42  (cascaded(decomp): keep the element loop for the final LDS->g)  cmake: flags:
+[15] gate 8f05c42 registrado
+[15] perf 8f05c42 rc=0
+[16] 4498adf  (cascaded(decomp): balanced RLE fill only when one run domina)  cmake: flags:
+[16] gate 4498adf registrado
+[16] perf 4498adf rc=0
+[17] 9da953c  (cascaded(decomp): undo the layers in the encoder's order — 0)  cmake: flags:
+[17] gate 9da953c registrado
+[17] perf 9da953c rc=0
+[18] ddf1fd0  (cascaded(decomp): wave-local balanced RLE expansion (wave ba)  cmake: flags:
+[18] gate ddf1fd0 registrado
+[18] perf ddf1fd0 rc=0
+[19] 5c60be3  (docs: record the consolidated layout (one branch, two tags))  cmake: flags:
+[19] gate 5c60be3 registrado
+[19] perf 5c60be3 rc=0
+===== SWEEP DONE =====
+resultados: /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/K9 (summary.txt)
+[23:49:25 sdumont2nd4010-gfx942] == K9 ok ==
+[23:49:25 sdumont2nd4010-gfx942] == K7 starts ==
+[23:50:14 sdumont2nd4010-gfx942] == K7 ok ==
+
+=================== 40 analyze (23:50:14)
+[tidy] perrep.csv: 1680 rows
+[tidy] fields.csv: 30 rows
+[tidy] lineage.csv: 26 rows
+[tidy] bytes.csv: 156 rows
+[tidy] htsweep.csv: 18 rows
+[tidy] pmc.csv: 4 rows
+[23:50:15 sdumont2nd4010-gfx942] numbers: /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942/analysis/numbers.txt
+[compare] run gfx=gfx942 (64-thread wavefronts); reference: MI300A-gfx942 (same GPU)
+[compare] byte gate: 156 compressed sizes identical to the reference
+[compare] lz4 total gain: 13.48x here, 13.39x in the reference
+    S1: x1.37 (reference x1.36)
+    S2: x1.64 (reference x1.64)
+    S3: x5.03 (reference x5.05)
+    S4: x1.20 (reference x1.20)
+[compare] cascaded total gain: 3.84x here, 3.84x in the reference
+    C1: x1.63 (reference x1.64)
+    C2: x1.58 (reference x1.58)
+    C3: x1.16 (reference x1.15)
+    C4: x1.16 (reference x1.16)
+    C5: x1.14 (reference x1.15)
+[compare] hash table sweep, chunk 8 KiB: gain 1.27x here, 1.27x in the reference
+[compare] hash table sweep, chunk 64 KiB: gain 1.34x here, 1.34x in the reference
+[compare] lz4 on the fields: gains 4.8 to 14.4x here, 4.8 to 14.7x in the reference
+[compare] cascaded on the fields: gains 3.4 to 4.0x here, 3.4 to 4.0x in the reference
+[compare] RESULT: consistent with the paper
+[23:50:15 sdumont2nd4010-gfx942] R packages not available: figures skipped (install ggplot2 dplyr tidyr readr scales patchwork and rerun bin/40-analyze.sh)
+
+=================== 50 pack (23:50:15)
+[23:50:16 sdumont2nd4010-gfx942] packed: /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/artifact-sdumont2nd4010-gfx942-20261019-2350.zip (512)
+
+[run-all] done in 137 min. Results: /petrobr/parceirosbr/home/cristiano.kunas/pdp-artifact/results/sdumont2nd4010-gfx942
