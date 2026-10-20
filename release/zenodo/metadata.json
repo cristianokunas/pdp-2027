@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "upload_type": "dataset",
+    "title": "Input wavefield and container image for \"Architecture-Aware Optimization of Lossless GPU Compression for Scientific Data\" (PDP 2027)",
+    "creators": [
+      {
+        "name": "Künas, Cristiano Alex",
+        "affiliation": "Federal University of Rio Grande do Sul (UFRGS), Porto Alegre, Brazil",
+        "orcid": "0000-0003-1080-7230"
+      },
+      {
+        "name": "Navaux, Philippe Olivier Alexandre",
+        "affiliation": "Federal University of Rio Grande do Sul (UFRGS), Porto Alegre, Brazil"
+      }
+    ],
+    "description": "<p>The two large files of the reproducibility artifact of the paper <em>Architecture-Aware Optimization of Lossless GPU Compression for Scientific Data</em> (PDP 2027). The artifact itself (scripts, pinned source revisions, reference measurements) is the GitHub repository linked below; this record holds the files that do not fit in a git repository.</p><p><strong>tti_wavefield.f32</strong> (719 323 136 bytes, sha256 f246fcff6253a9613b96a0272352ea94b78a4d402028ed64f73efb257b7f28f2): the dense seismic wavefield of the paper, produced by our 3D acoustic wave-propagation simulation in a tilted transversely isotropic (TTI) medium: 179 830 784 IEEE 754 single-precision values, little-endian, no header, read by the benchmarks of the paper as a 448 x 448 x 896 grid. It is the fifth dataset of the paper (Fig. 4) and the dense seismic field the compression kernels are optimized for. The other four datasets (NYX baryon density and the Miranda density, pressure and velocity x fields) are from SDRBench and are not redistributed here.</p><p><strong>arcto_toolchain_rocm701.sif</strong> (6 227 292 160 bytes, sha256 a1a355257a0037981fe03477d19735cbce8886385485b812295e2872d347494e): the Apptainer/Singularity image used for every measurement of the paper (Ubuntu 24.04, ROCm 7.0.1, CMake, git, rocprofv3), built from <code>container/toolchain.def</code> of the artifact. It contains third-party software under its own licenses (Ubuntu packages, AMD ROCm); the CC BY 4.0 license of this record applies to the wavefield and to the definition of the image.</p><p><strong>Use with the artifact:</strong> clone the repository, place the image in <code>images/arcto_toolchain_rocm701.sif</code> and set <code>TTI_URL</code> in <code>artifact.env</code> to the download link of <code>tti_wavefield.f32</code> in this record (or <code>TTI_FILE</code> to a local copy); then run <code>./run-all.sh</code>. The scripts verify both files against the checksums above.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "GPU data compression",
+      "lossless compression",
+      "LZ4",
+      "Cascaded",
+      "AMD GPUs",
+      "HIP",
+      "ROCm",
+      "seismic wavefield",
+      "TTI",
+      "reproducibility artifact",
+      "container image"
+    ],
+    "related_identifiers": [
+      {
+        "relation": "isSupplementTo",
+        "identifier": "https://github.com/cristianokunas/pdp-2027",
+        "resource_type": "software"
+      }
+    ],
+    "version": "1.0",
+    "language": "eng",
+    "prereserve_doi": true
+  }
+}

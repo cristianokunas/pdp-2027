@@ -2,8 +2,10 @@
 
 ## Code
 
-ARCTO source: `src/arcto.bundle` (a git bundle with every commit below; a public tag `paper/pdp-2027`
-in the ARCTO repository points to the same state after acceptance).
+ARCTO source: `src/arcto.bundle` (a git bundle with every commit below). The same state is tagged
+`paper/pdp-2027` in the ARCTO repository (`github.com/cristianokunas/arcto`, private during the review,
+public at acceptance), together with the tags of the table and `ladder-thesis-S0` to `ladder-thesis-S4`
+for the LZ4 versions.
 
 | Role | Ref | Commit |
 |---|---|---|
@@ -19,7 +21,9 @@ The scripts in `lib/` are frozen copies of the measurement harness (`commit-swee
 ## Container
 
 `container/toolchain.def`: Ubuntu 24.04, ROCm 7.0.1. Image used for the paper:
-`arcto_toolchain_rocm701.sif`, sha256 to be listed with the camera-ready version.
+`arcto_toolchain_rocm701.sif`, 6 227 292 160 bytes,
+sha256 `a1a355257a0037981fe03477d19735cbce8886385485b812295e2872d347494e`. It is distributed with the
+wavefield through the Zenodo record described in `release/zenodo/` (DOI listed at acceptance).
 
 ## Datasets
 
